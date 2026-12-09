@@ -228,6 +228,16 @@ ul, ol { list-style: none; }
 .postcard__imp { grid-column: 1 / -1; align-self: end; text-align: center; font-size: var(--step-small); color: var(--muted); margin-top: 28px; }
 .credits { max-width: 68ch; margin-left: auto; margin-right: auto; margin: 36px auto 0; font-size: var(--step-small); color: var(--ink); line-height: 1.5; }
 
+/* ---------- season ---------- */
+.season { max-width: 1440px; margin: 0 auto; padding: 160px var(--m) 0; display: grid; gap: 28px; }
+.season__g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 12px; }
+.season__c { background: var(--paper); border-top: 4px solid var(--accent); padding: 28px; display: grid; gap: 14px; align-content: start; }
+.season__c:nth-child(2) { border-top-color: var(--ink); }
+.season__c h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); letter-spacing: -.03em; font-weight: 600; line-height: 1; }
+.season__c p { font-size: 1.0625rem; color: var(--muted); }
+.season__c .btn { justify-self: start; margin-top: 6px; }
+@media (max-width: 980px) { .season { padding-top: 120px; } .season__g { grid-template-columns: 1fr; } }
+
 /* ---------- reveal ---------- */
 .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease) var(--d, 0s), transform .9s var(--ease) var(--d, 0s); }
 .rv.in { opacity: 1; transform: none; }

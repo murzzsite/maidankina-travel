@@ -20,7 +20,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/85JU64HPDD'
   ];
   const DESTS = [
     ['Мальдивы', 'MLE'], ['Египет', 'HRG'], ['ОАЭ', 'DXB'], ['Таиланд', 'HKT'],
-    ['Турция', 'AYT'], ['Куба', 'HAV'], ['Маврикий', 'MRU'], ['Доминикана', 'PUJ'], ['Пока не знаю', '???']
+    ['Турция', 'AYT'], ['Куба', 'HAV'], ['Маврикий', 'MRU'], ['Доминикана', 'PUJ'], ['Занзибар', 'ZNZ'], ['Пока не знаю', '???']
   ];
   const fill = (sel, list) => { list.forEach(([n]) => { const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); }); };
   const selFrom = $('#selFrom'), selTo = $('#selTo'), fCity = $('#f-city'), fDest = $('#f-dest');
@@ -54,6 +54,8 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/85JU64HPDD'
   selTo.addEventListener('change', () => { flap(codeTo, codeOf(DESTS, selTo.value)); stubTo.textContent = selTo.value; });
 
   $('#passGo').addEventListener('click', () => { fCity.value = selFrom.value; fDest.value = selTo.value; });
+
+  document.querySelectorAll('[data-dest]').forEach(a => a.addEventListener('click', () => { fDest.value = a.dataset.dest; }));
 
   // ===== barcode =====
   const bc = $('#barcode');
