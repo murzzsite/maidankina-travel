@@ -26,6 +26,8 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/85JU64HPDD'
   const selFrom = $('#selFrom'), selTo = $('#selTo'), fCity = $('#f-city'), fDest = $('#f-dest');
   [selFrom, fCity].forEach(s => fill(s, CITIES));
   [selTo, fDest].forEach(s => fill(s, DESTS));
+  const directDest = new URLSearchParams(location.search).get('dest');
+  if (DESTS.some(([name]) => name === directDest)) fDest.value = directDest;
   const codeOf = (list, name) => (list.find(x => x[0] === name) || [])[1] || '';
 
   // ===== intro =====
