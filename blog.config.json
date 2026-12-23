@@ -1,0 +1,39 @@
+{
+  "siteName": "Карина Майданкина",
+  "siteUrl": "https://murzzsite.github.io/maidankina-travel",
+  "lang": "ru",
+  "repo": "murzzsite/maidankina-travel",
+  "ref": "",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Полезные статьи от Карина Майданкина",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Карина Майданкина",
+    "jobTitle": "",
+    "type": "Person"
+  },
+  "ctaTitle": "Обсудить ваш запрос",
+  "ctaText": "Оставьте контакт и опишите задачу.",
+  "ctaButton": "Оставить заявку",
+  "ctaUrl": "#zayavka",
+  "disclaimer": "",
+  "telegramNotify": false,
+  "cadenceDays": 3,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/maldivy.html",
+    "/mavrikiy.html",
+    "/zanzibar.html"
+  ],
+  "indexNowKey": "24ded7c88a1da6ba5d7263e137d73e32",
+  "previewSecret": "e0bf6bdd8815e7a6",
+  "theme": {
+    "accent": "var(--accent)",
+    "bg": "var(--bg)",
+    "ink": "var(--ink)",
+    "soft": "var(--muted)",
+    "accent-soft": "color-mix(in srgb, var(--accent) 10%, #ffffff)"
+  }
+}

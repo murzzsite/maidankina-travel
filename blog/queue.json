@@ -1,0 +1,24 @@
+{
+  "site": "https://murzzsite.github.io/maidankina-travel",
+  "updated": "2026-12-23",
+  "awaiting": [
+    {
+      "slug": "kak-podgotovit-zapros-na-tur-na-ostrova",
+      "path": "articles/kak-podgotovit-zapros-na-tur-na-ostrova.md",
+      "title": "Как подготовить запрос на тур на острова",
+      "description": "При выборе отдыха на островах полезно заранее определить даты, состав путешественников и предпочтения. Так проще подобрать предложения, которые соответствуют вашему запросу.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://murzzsite.github.io/maidankina-travel/blog/preview/b36743a5468c/kak-podgotovit-zapros-na-tur-na-ostrova/"
+    },
+    {
+      "slug": "kak-sravnit-dva-otelya-dlya-otdyha",
+      "path": "articles/kak-sravnit-dva-otelya-dlya-otdyha.md",
+      "title": "Как сравнить два отеля для отдыха по одному списку",
+      "description": "Когда нравятся два отеля, стоит сравнить их одинаковым набором вопросов. Это помогает выбрать вариант, который подходит конкретно вашей поездке.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://murzzsite.github.io/maidankina-travel/blog/preview/1a7faeec9340/kak-sravnit-dva-otelya-dlya-otdyha/"
+    }
+  ],
+  "scheduled": [],
+  "published": []
+}
