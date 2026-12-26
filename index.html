@@ -256,7 +256,7 @@
     <p>Расскажите, что вам понравилось и что стоило бы сделать иначе. Я прочитаю отзыв перед публикацией.</p>
     <ul class="travel-reviews__list" aria-label="Отзывы о поездках" hidden></ul>
   </div>
-  <form class="travel-reviews__form">
+  <form class="travel-reviews__form" method="post">
     <label>Имя или псевдоним для публикации
       <input name="name" required minlength="2" maxlength="50">
     </label>
@@ -279,7 +279,8 @@
       <input type="checkbox" name="consent" required>
       <span>Разрешаю опубликовать на сайте указанное имя, оценку и текст после проверки. <a href="privacy.html#reviews">Как обрабатываются отзывы</a>.</span>
     </label>
-    <button class="btn" type="submit">Отправить отзыв на проверку</button>
+    <button class="btn" type="submit" disabled>Отправить отзыв на проверку</button>
+    <noscript><p>Чтобы отправить отзыв через форму, включите JavaScript или <a href="https://t.me/Kmai777">напишите Карине</a>.</p></noscript>
     <p class="travel-reviews__status" role="status" aria-live="polite"></p>
   </form>
 </section>

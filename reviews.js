@@ -59,4 +59,7 @@ reviewForm.addEventListener("submit", async event => {
   }
 });
 
-if (reviewEndpoint) loadReviews();
+if (reviewEndpoint) {
+  reviewForm.querySelector('[type="submit"]').disabled = false;
+  loadReviews();
+}
