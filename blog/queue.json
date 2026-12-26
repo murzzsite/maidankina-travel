@@ -1,6 +1,6 @@
 {
   "site": "https://murzzsite.github.io/maidankina-travel",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "awaiting": [
     {
       "slug": "kak-podgotovit-zapros-na-tur-na-ostrova",
@@ -13,8 +13,8 @@
     {
       "slug": "kak-sravnit-dva-otelya-dlya-otdyha",
       "path": "articles/kak-sravnit-dva-otelya-dlya-otdyha.md",
-      "title": "Как сравнить два отеля для отдыха по одному списку",
-      "description": "Когда нравятся два отеля, стоит сравнить их одинаковым набором вопросов. Это помогает выбрать вариант, который подходит конкретно вашей поездке.",
+      "title": "Как сравнить два отеля перед бронированием",
+      "description": "Сведите два предложения в одну таблицу. Проверьте номер, питание, фактическое время в отеле, дорогу до пляжа и полную стоимость поездки.",
       "reading_time": "2 мин чтения",
       "preview_url": "https://murzzsite.github.io/maidankina-travel/blog/preview/1a7faeec9340/kak-sravnit-dva-otelya-dlya-otdyha/"
     }
