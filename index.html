@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="reviews.css">
 <link rel="stylesheet" href="blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Карина Майданкина","jobTitle":"Турагент","url":"https://murzzsite.github.io/maidankina-travel/","sameAs":["https://t.me/Kmai777"]}</script>
 <link rel="alternate" type="application/rss+xml" title="Блог" href="feed.xml">
@@ -249,12 +250,38 @@
   </div>
 <p class="wrap" style="margin-top:16px"><a href="voprosy.html">Все 20 вопросов и ответов</a></p></section>
 
-<section class="review-invite" id="otzyv" aria-labelledby="review-title">
-  <div>
+<section class="travel-reviews" id="otzyv" aria-labelledby="review-title" data-review-api="https://maidankina-reviews.leestygpt.workers.dev/reviews">
+  <div class="travel-reviews__intro">
     <h2 id="review-title">Как прошла ваша поездка?</h2>
-    <p>Если я помогла с подбором тура, расскажите, как всё получилось. Мне важно знать, что вам понравилось и что можно улучшить.</p>
+    <p>Расскажите, что вам понравилось и что стоило бы сделать иначе. Я прочитаю отзыв перед публикацией.</p>
+    <ul class="travel-reviews__list" aria-label="Отзывы о поездках" hidden></ul>
   </div>
-  <a class="btn" href="https://t.me/Kmai777" target="_blank" rel="noopener">Оставить отзыв в Telegram</a>
+  <form class="travel-reviews__form">
+    <label>Имя или псевдоним для публикации
+      <input name="name" required minlength="2" maxlength="50">
+    </label>
+    <label>Оценка поездки
+      <select name="rating" required>
+        <option value="">Выберите оценку от 1 до 5</option>
+        <option value="5">5 — отлично</option>
+        <option value="4">4 — хорошо</option>
+        <option value="3">3 — нормально</option>
+        <option value="2">2 — могло быть лучше</option>
+        <option value="1">1 — не понравилось</option>
+      </select>
+    </label>
+    <label>Отзыв
+      <textarea name="text" rows="5" required minlength="12" maxlength="1200"
+        placeholder="Например, что помогло выбрать отель и как прошла поездка. Телефон, номера брони и данные документов не нужны."></textarea>
+    </label>
+    <input name="website" type="text" hidden tabindex="-1" autocomplete="off">
+    <label class="travel-reviews__consent">
+      <input type="checkbox" name="consent" required>
+      <span>Разрешаю опубликовать на сайте указанное имя, оценку и текст после проверки. <a href="privacy.html#reviews">Как обрабатываются отзывы</a>.</span>
+    </label>
+    <button class="btn" type="submit">Отправить отзыв на проверку</button>
+    <p class="travel-reviews__status" role="status" aria-live="polite"></p>
+  </form>
 </section>
 <!-- ================= CTA: карточка-ответ ================= -->
 <section class="cta" id="zayavka" aria-labelledby="h-cta">
@@ -304,6 +331,7 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="reviews.js" defer></script>
 <script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"maidankina-travel",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
 <script src="cookie.js" defer data-ink="#273a3b" data-accent="#216a68"></script>
 </body>

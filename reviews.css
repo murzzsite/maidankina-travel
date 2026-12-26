@@ -1,0 +1,44 @@
+.travel-reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+  width: min(1120px, calc(100% - 32px));
+  margin: clamp(48px, 8vw, 108px) auto;
+  color: #10303c;
+}
+
+.travel-reviews h2 { margin: 0 0 14px; }
+.travel-reviews p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.travel-reviews__form {
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 30px);
+  background: #f5fafb;
+  border: 1px solid #9db8c0;
+  border-radius: 20px;
+}
+.travel-reviews label { display: grid; gap: 7px; }
+.travel-reviews :is(input:not([type="checkbox"]), select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  color: inherit;
+  font: inherit;
+  background: white;
+  border: 1px solid #718a91;
+  border-radius: 9px;
+}
+.travel-reviews textarea { resize: vertical; }
+.travel-reviews .travel-reviews__consent {
+  display: flex;
+  align-items: flex-start;
+  font-size: .92em;
+}
+.travel-reviews__consent input { flex: 0 0 auto; margin: .33em 0; width: 17px; height: 17px; }
+.travel-reviews__list { list-style: none; padding: 0; }
+.travel-reviews__list li { border-top: 1px solid #9db8c0; padding: 12px 0 6px; }
+.travel-reviews__list p { margin: 5px 0; }
+.travel-reviews__status:empty { display: none; }
+.travel-reviews__status { margin: 0; }
+.travel-reviews [type="submit"] { justify-self: start; white-space: normal; }
