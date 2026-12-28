@@ -1,24 +1,20 @@
 {
   "site": "https://murzzsite.github.io/maidankina-travel",
-  "updated": "2026-12-27",
-  "awaiting": [
-    {
-      "slug": "kak-podgotovit-zapros-na-tur-na-ostrova",
-      "path": "articles/kak-podgotovit-zapros-na-tur-na-ostrova.md",
-      "title": "Как подготовить запрос на тур на острова",
-      "description": "Что указать турагенту для подбора островного тура: город вылета, даты, бюджет всей поездки, багаж и пересадку с самолёта на катер. Скопируйте пример запроса.",
-      "reading_time": "3 мин чтения",
-      "preview_url": "https://murzzsite.github.io/maidankina-travel/blog/preview/b36743a5468c/kak-podgotovit-zapros-na-tur-na-ostrova/"
-    },
+  "updated": "2026-12-28",
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "kak-sravnit-dva-otelya-dlya-otdyha",
-      "path": "articles/kak-sravnit-dva-otelya-dlya-otdyha.md",
       "title": "Как сравнить два отеля перед бронированием",
-      "description": "Сведите два предложения в одну таблицу. Проверьте номер, питание, фактическое время в отеле, дорогу до пляжа и полную стоимость поездки.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://murzzsite.github.io/maidankina-travel/blog/preview/1a7faeec9340/kak-sravnit-dva-otelya-dlya-otdyha/"
+      "date": "2026-12-31"
     }
   ],
-  "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "kak-podgotovit-zapros-na-tur-na-ostrova",
+      "title": "Как подготовить запрос на тур на острова",
+      "url": "https://murzzsite.github.io/maidankina-travel/blog/kak-podgotovit-zapros-na-tur-na-ostrova/",
+      "date": "2026-12-28"
+    }
+  ]
 }
