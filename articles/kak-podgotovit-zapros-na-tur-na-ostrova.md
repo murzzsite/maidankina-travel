@@ -5,7 +5,7 @@ slug: kak-podgotovit-zapros-na-tur-na-ostrova
 h1: "Как подготовить запрос на тур на острова"
 category: "Подбор тура"
 author: "Карина Майданкина"
-status: draft
+status: approved
 notified: false
 ---
 
