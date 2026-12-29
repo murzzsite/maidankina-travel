@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="reviews.css">
+<link rel="stylesheet" href="reviews.css?v=2912">
 <link rel="stylesheet" href="blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Карина Майданкина","jobTitle":"Турагент","url":"https://murzzsite.github.io/maidankina-travel/","sameAs":["https://t.me/Kmai777"]}</script>
 <link rel="alternate" type="application/rss+xml" title="Блог" href="feed.xml">
@@ -275,9 +275,19 @@
         placeholder="Например, что помогло выбрать отель и как прошла поездка. Телефон, номера брони и данные документов не нужны."></textarea>
     </label>
     <input name="website" type="text" hidden tabindex="-1" autocomplete="off">
+    <div class="trip-photo">
+      <label>Фотография из поездки · по желанию
+        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help">
+      </label>
+      <small id="photo-help">Один снимок до 10 МБ в формате JPG, PNG или WebP. Подойдёт фото отеля или пляжа без посторонних людей и документов.</small>
+      <div id="photo-preview" hidden>
+        <img alt="Выбранная фотография поездки">
+        <button type="button" class="photo-remove">Убрать фото</button>
+      </div>
+    </div>
     <label class="travel-reviews__consent">
       <input type="checkbox" name="consent" required>
-      <span>Разрешаю опубликовать на сайте указанное имя, оценку и текст после проверки. <a href="privacy.html#reviews">Как обрабатываются отзывы</a>.</span>
+      <span>Разрешаю опубликовать на сайте имя, оценку, текст и прикреплённое фото после проверки. <a href="privacy.html#reviews">Как обрабатываются отзывы</a>.</span>
     </label>
     <button class="btn" type="submit" disabled>Отправить отзыв на проверку</button>
     <noscript><p>Чтобы отправить отзыв через форму, включите JavaScript или <a href="https://t.me/Kmai777">напишите Карине</a>.</p></noscript>
@@ -347,7 +357,7 @@
 </footer>
 
 <script src="script.js"></script>
-<script src="reviews.js" defer></script>
+<script src="reviews.js?v=2912" defer></script>
 <script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"maidankina-travel",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
 <script src="cookie.js" defer data-ink="#273a3b" data-accent="#216a68"></script>
 </body>

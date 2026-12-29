@@ -42,3 +42,12 @@
 .travel-reviews__status:empty { display: none; }
 .travel-reviews__status { margin: 0; }
 .travel-reviews [type="submit"] { justify-self: start; white-space: normal; }
+
+.travel-reviews__form, .travel-reviews__form label, .trip-photo, .trip-photo input {min-width:0;max-width:100%}
+.trip-photo small {display:block;line-height:1.45;margin-top:8px;color:#425b61}
+.trip-photo input::file-selector-button, .trip-photo .photo-remove {
+  font:inherit;font-size:.92em;cursor:pointer;background:#e6f3f5;border:1px solid #718a91;
+  border-radius:8px;padding:8px 11px;color:#10303c;margin-right:8px
+}
+.trip-photo img, .travel-reviews__list img {display:block;max-width:100%;height:auto;max-height:380px;border-radius:12px;margin:12px 0}
+.travel-reviews__list li {overflow-wrap:anywhere}
