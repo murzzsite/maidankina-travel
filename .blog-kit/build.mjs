@@ -122,7 +122,7 @@ function md(src) {
 const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ').replace(/\s+/g, ' ').trim();
 
 // ---------- site chrome (из index.html) ----------
-let indexHtml, headerHtml, footerHtml, metrika, hitScript, headLinks, themeColor, hasScript;
+let indexHtml, headerHtml, footerHtml, metrika, hitScript, headLinks, themeColor;
 const rewrite = html => html.replace(/(\s(?:href|src))="([^"]*)"/g, (_, a, u) => `${a}="${/^(https?:|\/\/|mailto:|tel:|data:|javascript:)/i.test(u) ? u : u.startsWith('#') ? BASE + '/' + u : fixUrl(u)}"`);
 function loadChrome() {
   indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -132,9 +132,8 @@ function loadChrome() {
   metrika = (indexHtml.match(/<!--\s*Yandex\.Metrika counter\s*-->[\s\S]*?<!--\s*\/Yandex\.Metrika counter\s*-->/i) || [''])[0];
   hitScript = (indexHtml.match(/<script>\(function\(\)\{try\{var u="https:\/\/lead-relay[^"]*\/hit"[\s\S]*?<\/script>/) || [''])[0];
   headLinks = (indexHtml.match(/<head>([\s\S]*?)<\/head>/i)?.[1].match(/<link[^>]+>/gi) || [])
-    .filter(t => /rel="(icon|preconnect|stylesheet|apple-touch-icon)"/.test(t)).map(rewrite).join('\n');
+    .filter(t => /rel="(icon|preconnect|stylesheet|apple-touch-icon)"/.test(t)).map(rewrite).filter(t => !t.includes('/blog/blog.css')).join('\n');
   themeColor = (indexHtml.match(/<meta name="theme-color"[^>]*>/i) || [''])[0];
-  hasScript = /<script[^>]+src="script\.js(\?[^"]*)?"/.test(indexHtml);
 }
 loadChrome();
 const theme = CFG.theme || {};
@@ -154,7 +153,9 @@ function page({ title, description, canonical, robots, ogImage, ogType = 'websit
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="ru_RU">
-${ogImage ? `<meta property="og:image" content="${ogImage}">` : ''}
+${ogImage ? `<meta property="og:image" content="${ogImage}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${ogImage}">` : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} — блог" href="${SITE}/feed.xml">
 ${themeColor}
 ${headLinks}
@@ -167,7 +168,12 @@ ${headerHtml}
 ${body}
 </main>
 ${footerHtml}
-${hasScript ? `<script src="${BASE}/script.js" defer></script>` : ''}
+<script>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+</script>
 ${metrika}
 ${hitScript}
 </body>
@@ -233,8 +239,9 @@ function renderArticle(a, { preview = false } = {}) {
   const related = published.filter(x => x.slug !== a.slug).sort((x, y) => (y.fm.category === a.fm.category) - (x.fm.category === a.fm.category) || y.date.localeCompare(x.date)).slice(0, 3);
   const faq = Array.isArray(a.fm.faq) ? a.fm.faq.filter(f => f.q && f.a) : [];
   const img = a.fm.image ? (/^https?:/.test(a.fm.image) ? a.fm.image : SITE + '/' + a.fm.image.replace(/^\//, '')) : '';
+  const shareImage = img || (!preview && a.slug === 'kak-sravnit-dva-otelya-dlya-otdyha' ? SITE + '/images/blog-covers/share-255eaab096f8.png' : '');
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'Article', headline: h1, description: a.fm.description, inLanguage: 'ru', datePublished: a.date, dateModified: a.fm.updated || a.date, mainEntityOfPage: url, ...(img ? { image: img } : {}), author: { '@type': CFG.author?.type || 'Person', name: a.fm.author || authorName }, publisher: { '@type': 'Organization', name: CFG.siteName, url: SITE + '/' } },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: h1, description: a.fm.description, inLanguage: 'ru', datePublished: a.date, dateModified: a.fm.updated || a.date, mainEntityOfPage: url, ...(shareImage ? { image: shareImage } : {}), author: { '@type': CFG.author?.type || 'Person', name: a.fm.author || authorName }, publisher: { '@type': 'Organization', name: CFG.siteName, url: SITE + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Главная', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Блог', item: SITE + '/blog/' }, { '@type': 'ListItem', position: 3, name: h1, item: url } ] },
   ];
   if (faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
@@ -257,7 +264,7 @@ function renderArticle(a, { preview = false } = {}) {
   <aside class="b-cta"><h2>${esc(CFG.ctaTitle || 'Остались вопросы?')}</h2><p>${esc(CFG.ctaText || 'Оставьте заявку — разберём вашу ситуацию и подскажем следующий шаг.')}</p><a class="btn btn--primary b-cta__btn" href="${ctaUrl}">${esc(CFG.ctaButton || 'Оставить заявку')}</a></aside>
 </article>
 ${related.length && !preview ? `<section class="b-related"><h2>Читайте также</h2><div class="b-grid">${related.map(x => cardHtml(x)).join('')}</div></section>` : ''}`;
-  return page({ title: a.fm.title || h1, description: a.fm.description || '', canonical: url, robots: preview ? 'noindex, nofollow' : '', ogImage: img, ogType: 'article', body, jsonld: preview ? [] : jsonld, bodyClass: 'b-page' });
+  return page({ title: a.fm.title || h1, description: a.fm.description || '', canonical: url, robots: preview ? 'noindex, nofollow' : '', ogImage: shareImage, ogType: 'article', body, jsonld: preview ? [] : jsonld, bodyClass: 'b-page' });
 }
 
 // ---------- главная: блок «Полезные статьи» ----------

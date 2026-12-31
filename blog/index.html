@@ -21,7 +21,6 @@
 <link rel="stylesheet" href="/maidankina-travel/styles.css">
 <link rel="stylesheet" href="/maidankina-travel/reviews.css?v=2912">
 <link rel="stylesheet" href="/maidankina-travel/blog/blog.css">
-<link rel="stylesheet" href="/maidankina-travel/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Блог — Карина Майданкина","url":"https://murzzsite.github.io/maidankina-travel/blog/","blogPost":[{"@type":"BlogPosting","headline":"Как сравнить два отеля перед бронированием","url":"https://murzzsite.github.io/maidankina-travel/blog/kak-sravnit-dva-otelya-dlya-otdyha/","datePublished":"2026-12-31"},{"@type":"BlogPosting","headline":"Как подготовить запрос на тур на острова","url":"https://murzzsite.github.io/maidankina-travel/blog/kak-podgotovit-zapros-na-tur-na-ostrova/","datePublished":"2026-12-28"}]}</script>
 </head>
 <body class="b-page">
@@ -82,7 +81,12 @@
     </div>
   </div>
 </footer>
-<script src="/maidankina-travel/script.js" defer></script>
+<script>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+</script>
 
 <script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"maidankina-travel",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
 </body>
