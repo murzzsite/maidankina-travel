@@ -5,7 +5,7 @@ slug: kak-sravnit-dva-otelya-dlya-otdyha
 h1: "Как сравнить два отеля перед бронированием"
 category: "Выбор отеля"
 author: "Карина Майданкина"
-status: approved
+status: published
 notified: false
 date: 2026-12-31
 ---

@@ -1,15 +1,15 @@
 {
   "site": "https://murzzsite.github.io/maidankina-travel",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "awaiting": [],
-  "scheduled": [
+  "scheduled": [],
+  "published": [
     {
       "slug": "kak-sravnit-dva-otelya-dlya-otdyha",
       "title": "Как сравнить два отеля перед бронированием",
+      "url": "https://murzzsite.github.io/maidankina-travel/blog/kak-sravnit-dva-otelya-dlya-otdyha/",
       "date": "2026-12-31"
-    }
-  ],
-  "published": [
+    },
     {
       "slug": "kak-podgotovit-zapros-na-tur-na-ostrova",
       "title": "Как подготовить запрос на тур на острова",
