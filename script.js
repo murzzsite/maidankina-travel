@@ -157,6 +157,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/85JU64HPDD'
   const form = $('#leadForm'), st = $('#formSt');
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (form.querySelector('button[type="submit"]').disabled) return;
     const fd = new FormData(form);
     const payload = {};
     fd.forEach((v, k) => { payload[k] = v; });
@@ -172,16 +173,23 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/85JU64HPDD'
     payload.route = payload.city + ' → ' + payload.dest;
     const btn = $('button[type="submit"]', form);
     const orig = btn.textContent;
+    const snapshot = () => JSON.stringify(Array.from(new FormData(form).entries()));
+    const submitted = snapshot();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
     btn.disabled = true; btn.textContent = 'Отправляем';
     try {
-      const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const resp = await fetch(LEAD_ENDPOINT, { signal: controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const receipt = await resp.json();
+      if (!receipt || receipt.ok !== true) throw new Error('Unconfirmed enquiry');
       st.textContent = 'Заявка отправлена. Свяжусь с вами в ближайшее время.';
-      form.reset();
+      if (snapshot() === submitted) form.reset();
     } catch (err) {
       console.error(err);
-      st.textContent = 'Не отправилось. Попробуйте ещё раз или напишите в Telegram @Kmai777.';
+      st.textContent = 'Получение заявки не подтверждено. Данные остались в форме. Можно уточнить в Telegram @Kmai777.';
     } finally {
+      clearTimeout(timer);
       setTimeout(() => { btn.disabled = false; btn.textContent = orig; }, 2500);
     }
   });
